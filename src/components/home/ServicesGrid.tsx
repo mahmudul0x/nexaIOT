@@ -23,7 +23,7 @@ export default function ServicesGrid() {
               Built for every <span className="text-gradient">industry</span>
             </h2>
           </div>
-          <Link to="/services" className="text-primary hover:text-primary-glow inline-flex items-center gap-2 font-medium">
+          <Link to="/services" className="text-primary hover:text-glow inline-flex items-center gap-2 font-medium">
             View all services <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

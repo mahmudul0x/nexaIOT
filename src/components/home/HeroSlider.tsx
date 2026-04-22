@@ -86,7 +86,7 @@ export default function HeroSlider() {
 
   return (
     <section
-      className="relative h-screen min-h-[680px] overflow-hidden"
+      className="relative h-screen min-h-[680px] overflow-hidden pb-20 md:pb-24"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -111,7 +111,7 @@ export default function HeroSlider() {
       <div className="absolute top-1/4 right-[12%] w-72 h-72 rounded-full bg-primary/15 blur-3xl pointer-events-none animate-float" />
       <div className="absolute bottom-1/4 right-[5%] w-56 h-56 rounded-full bg-accent/10 blur-3xl pointer-events-none" />
 
-      <div className="relative z-10 h-full container-px px-4 md:px-8 grid lg:grid-cols-12 gap-8 items-center pt-24">
+      <div className="relative z-10 h-full container-px px-4 md:px-8 grid lg:grid-cols-10 gap-4 md:gap-6 items-center pt-24 pb-20 md:pb-28">
         <AnimatePresence mode="wait">
           <motion.div
             key={i}
@@ -119,14 +119,14 @@ export default function HeroSlider() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="lg:col-span-7"
+            className="lg:col-span-5 relative z-20 max-w-2xl"
           >
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass mb-6 border-primary/30">
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
               <span className="text-xs font-medium tracking-widest uppercase text-primary">{s.eyebrow}</span>
               <Sparkles className="w-3.5 h-3.5 text-accent" />
             </div>
-            <h1 className="font-display text-5xl md:text-7xl xl:text-8xl font-bold leading-[1.02] mb-6 tracking-tight">
+            <h1 className="font-display text-5xl md:text-7xl xl:text-7xl font-bold leading-[1.02] mb-6 tracking-tight">
               {s.title.split(",")[0]},
               <br />
               <span className="text-gradient">{s.title.split(",").slice(1).join(",").trim()}</span>
@@ -134,7 +134,7 @@ export default function HeroSlider() {
             <p className="text-lg md:text-xl text-muted-foreground max-w-xl mb-8 leading-relaxed">
               {s.subtitle}
             </p>
-            <div className="flex flex-wrap gap-3 mb-10">
+            <div className="flex flex-wrap gap-3 mb-8">
               <Button asChild variant="hero" size="xl">
                 <Link to={s.cta.to}>{s.cta.label} <ArrowRight className="w-5 h-5" /></Link>
               </Button>
@@ -160,7 +160,6 @@ export default function HeroSlider() {
           </motion.div>
         </AnimatePresence>
 
-        {/* Floating preview card */}
         <div className="hidden lg:block lg:col-span-5">
           <AnimatePresence mode="wait">
             <motion.div
@@ -169,18 +168,19 @@ export default function HeroSlider() {
               animate={{ opacity: 1, x: 0, scale: 1 }}
               exit={{ opacity: 0, x: -20 }}
               transition={{ duration: 0.7, delay: 0.15 }}
-              className="relative ml-auto max-w-md"
+              className="relative max-w-sm lg:max-w-md mx-auto"
             >
-              <div className="absolute -inset-4 bg-gradient-radial opacity-60 blur-2xl" />
               <div className="relative glass-strong rounded-3xl overflow-hidden border-primary/20 shadow-glow">
                 <img src={s.image} alt="" className="w-full aspect-[4/5] object-cover" loading="lazy" />
                 <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-6">
                   <div className="text-xs text-primary uppercase tracking-widest mb-2">{s.eyebrow}</div>
                   <div className="font-display text-xl font-semibold leading-tight mb-3">{s.title}</div>
-                  <div className="flex items-center justify-between text-xs text-muted-foreground">
-                    <span>0{i+1} / 0{slides.length}</span>
-                    <span className="flex items-center gap-1">Live <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" /></span>
+                  <div className="flex items-center justify-end text-xs text-muted-foreground">
+                    <span className="flex items-center gap-1.5">
+                      Live
+                      <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+                    </span>
                   </div>
                 </div>
               </div>
@@ -189,27 +189,28 @@ export default function HeroSlider() {
         </div>
       </div>
 
-      {/* Controls */}
-      <div className="absolute bottom-8 left-0 right-0 z-10 flex items-center justify-between container-px px-4 md:px-8">
-        <div className="flex gap-2 items-center">
-          {slides.map((_, idx) => (
-            <button
-              key={idx}
-              aria-label={`Slide ${idx + 1}`}
-              onClick={() => setI(idx)}
-              className={`h-1.5 rounded-full transition-all ${idx === i ? "w-12 bg-primary shadow-glow" : "w-5 bg-foreground/20 hover:bg-foreground/40"}`}
-            />
-          ))}
-          <span className="ml-4 text-xs text-muted-foreground font-mono hidden md:inline">
+      <div className="absolute bottom-6 z-20 container-px px-6 md:px-12 flex items-center justify-between">
+        <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 items-start sm:items-center">
+          <div className="flex gap-2 items-center">
+            {slides.map((_, idx) => (
+              <button
+                key={idx}
+                aria-label={`Slide ${idx + 1}`}
+                onClick={() => setI(idx)}
+                className={`h-1.5 rounded-full transition-all ${idx === i ? "w-12 bg-primary shadow-glow" : "w-5 bg-foreground/20 hover:bg-foreground/40"}`}
+              />
+            ))}
+          </div>
+          <span className="hidden sm:block text-xs text-muted-foreground font-mono">
             {String(i+1).padStart(2,'0')} <span className="text-foreground/30">/ {String(slides.length).padStart(2,'0')}</span>
           </span>
         </div>
         <div className="hidden md:flex gap-2">
-          <button onClick={prev} aria-label="Previous" className="w-12 h-12 rounded-full glass hover:border-primary/50 hover:text-primary flex items-center justify-center transition-colors">
-            <ChevronLeft className="w-5 h-5" />
+          <button onClick={prev} aria-label="Previous" className="w-10 h-10 md:w-12 md:h-12 rounded-full glass hover:border-primary/50 hover:text-primary flex items-center justify-center transition-colors">
+            <ChevronLeft className="w-4 h-4 md:w-5 md:h-5" />
           </button>
-          <button onClick={next} aria-label="Next" className="w-12 h-12 rounded-full glass hover:border-primary/50 hover:text-primary flex items-center justify-center transition-colors">
-            <ChevronRight className="w-5 h-5" />
+          <button onClick={next} aria-label="Next" className="w-10 h-10 md:w-12 md:h-12 rounded-full glass hover:border-primary/50 hover:text-primary flex items-center justify-center transition-colors">
+            <ChevronRight className="w-4 h-4 md:w-5 md:h-5" />
           </button>
         </div>
       </div>

@@ -2,7 +2,7 @@ const logos = ["Acme Corp", "Lumen", "Helix", "Vortex", "Nimbus", "Quanta", "Sky
 
 export default function LogoMarquee() {
   return (
-    <section className="py-14 border-y border-border/50 bg-card/20">
+    <section className="py-20 border-y border-border/50 bg-card/20">
       <p className="text-center text-xs uppercase tracking-[0.3em] text-muted-foreground mb-8">
         Trusted by forward-thinking teams worldwide
       </p>

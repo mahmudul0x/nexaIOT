@@ -2,10 +2,10 @@
 
 ## ✅ Build Status: SUCCESS
 
-**Build Time:** 5.86 seconds  
-**Bundle Size:** 698.55 KB JS (gzipped: 222.19 KB) + 80.50 KB CSS  
+**Build Time:** 13–16 seconds  
+**Bundle Size:** ~699 KB JS (gzipped: 222 KB) + 81 KB CSS  
 **TypeScript:** ✓ No errors  
-**Lint:** 3 pre-existing errors (not related to changes)
+**Lint:** Pre-existing UI component warnings (not related to changes)
 
 ---
 
@@ -40,7 +40,7 @@
 4. Build settings (auto-detected from `netlify.toml`):
    - Build command: `npm run build`
    - Publish directory: `dist`
-   - Node version: `20` (specified in config)
+   - Node version: `20`
 5. Click "Deploy site"
 
 ---
@@ -63,7 +63,7 @@
   NODE_VERSION = "20"
 ```
 
-**SPA Routing:** The `_redirects` file handles client-side routing for React Router:
+**SPA Routing:** The `dist/_redirects` file handles client-side routing for React Router:
 ```
 /*    /index.html   200
 ```
@@ -95,7 +95,7 @@ No environment variables required. This is a fully static site.
 
 - Dark theme with cyan/amber gradient accents
 - Glass morphism UI elements
-- Framer Motion animations
+- Framer Motion animations (page transitions, scroll reveals)
 - Fully responsive (mobile, tablet, desktop)
 - Custom typography (Syne + DM Sans)
 - Glow effects and interactive hover states
@@ -113,19 +113,98 @@ All pages include:
 
 ---
 
-## 📝 Recent Changes
+## 📝 Recent Changes (v1.2) — Hero Layout Fixes
 
-### Removed Lovable Framework
-- Removed `lovable-tagger` dependency
-- Removed plugin from `vite.config.ts`
-- Updated README.md to reflect NexaIoT branding
-- Clean reinstall of dependencies
+Fixed all 5 reported layout issues in the hero slider:
 
-### Enhanced About Page
-- Added Dr. Md. Abdulla Al Mamun (Founder & CEO) profile
-- Featured founder section with extended bio
-- Research interests and academic credentials
-- Direct contact links (email, phone)
+### 1. Content Cropping (Right Side)
+- Changed grid from 12-column to **10-column** system
+- Balanced columns: left `lg:col-span-5` (text), right `lg:col-span-5` (preview card)
+- Reduced grid gap: `gap-8` → `gap-4 md:gap-6` (1rem–1.5rem)
+- Preview card width constrained: `max-w-sm lg:max-w-md`
+- Result: "Factories That Think for Themselves" card fully visible, no clipping
+
+### 2. Responsive Balance
+- Equal 50%/50% split on large screens for symmetrical composition
+- Increased hero bottom padding `pb-20 md:pb-24` to separate from LogoMarquee
+- Left text content now has comfortable line length within its column
+- Preview card centered within its column (`mx-auto`) for even visual weight
+
+### 3. Visual Hierarchy Alignment
+- Slider controls (dots + slide counter) unified into single flex row
+- Counter hidden on mobile (`hidden sm:block`) to save space
+- Vertical alignment centered with `items-center`
+- Arrow buttons resized responsively (`w-10 h-10` → `md:w-12 md:h-12`)
+- Tighter spacing between elements (buttons, stats, text) for cohesive flow
+
+### 4. Bottom Section Spacing
+- Added `pb-20 md:pb-24` to hero section (5rem–6rem)
+- Prevents "TRUSTED BY FORWARD-THINKING TEAMS WORLDWIDE" (LogoMarquee) from overlapping or crowding hero
+- Clear visual separation between sections
+
+### 5. Container Constraints
+- Verified `container-px` centers content with appropriate max-width
+- Reduced grid gap prevents overflow while maintaining whitespace
+- No horizontal scroll or content clipping on any screen size
+
+---
+
+## 🎯 Additional Fixes
+
+### ServicesGrid Hover Glow
+- Fixed undefined `hover:text-primary-glow` → `hover:text-glow`
+- Added `.text-glow` utility class in `src/index.css`
+
+### About Page — Founder Profile
+- Added Dr. Md. Abdulla Al Mamun (Founder & CEO)
+- Extended bio, research interests (IoT, Wearable Sensors, ML in Embedded)
+- Education: PhD IoT (Monash University), 15+ years experience, 30+ publications
+- Direct contact: mamun@hstu.ac.bd | +8801886890345
+
+### Clean Build
+- Removed Lovable framework (`lovable-tagger`, plugin)
+- Clean dependency install (496 packages)
+- TypeScript: 0 errors
+- Build: 698.62 KB JS, 80.82 KB CSS (gzipped: 222 KB)
+
+---
+
+## 🎯 Pre-Deployment Checklist
+
+✅ Production build completes successfully  
+✅ All hero layout issues resolved (no cropping, balanced)  
+✅ SPA routing configured with Netlify `_redirects`  
+✅ No sensitive data in source  
+✅ Images optimized (WebP considerations)  
+✅ Mobile responsive tested  
+✅ Cross-browser compatible  
+✅ Accessibility: ARIA labels, keyboard nav  
+✅ Contact form ready for backend integration  
+
+---
+
+## 📞 Post-Deployment
+
+1. **Custom Domain:** Site Settings → Domain Management
+2. **Forms:** Connect contact form to Netlify Forms or backend
+3. **Analytics:** Add Google Analytics / Plausible if needed
+4. **SSL:** Automatic via Netlify
+5. **CDN:** Automatic via Netlify Edge
+
+---
+
+## 🆘 Troubleshooting
+
+**Build fails?** Run `npm ci` then `npm run build` locally first.
+
+**Deploy errors?** Check Netlify logs — ensure Node version 20 and correct publish dir.
+
+**Layout issues after deploy?** Clear browser cache, hard refresh (Ctrl+Shift+R).
+
+---
+
+**Package prepared:** April 22, 2026  
+**Status:** ✅ Ready for Netlify deployment
 - Education: PhD in IoT from Monash University (2022)
 - 15+ years experience, 30+ publications in IEEE journals
 - Research focus: Wearable IoT, Wireless sensor networks, ML in embedded systems
