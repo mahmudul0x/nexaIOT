@@ -45,14 +45,6 @@ const slides = [
     stat: { v: "0.3s", l: "Auth response" },
   },
   {
-    image: slide6,
-    eyebrow: "Industrial IoT",
-    title: "Factories That Think for Themselves",
-    subtitle: "Predictive maintenance and real-time line analytics for the world's most demanding plants.",
-    cta: { label: "Industrial Suite", to: "/services" },
-    stat: { v: "−42%", l: "Unplanned downtime" },
-  },
-  {
     image: slide7,
     eyebrow: "Smart Cities",
     title: "Cities, Connected to the Edge",
@@ -100,7 +92,7 @@ export default function HeroSlider() {
           className="absolute inset-0"
         >
           <img src={s.image} alt={s.title} className="w-full h-full object-cover" width={1920} height={1080} />
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/20" />
+          <div className="absolute inset-0 bg-gradient-to-r from-background/60 via-background/80 to-background/20" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-background/60" />
         </motion.div>
       </AnimatePresence>
@@ -119,7 +111,7 @@ export default function HeroSlider() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="lg:col-span-5 relative z-20 max-w-2xl"
+            className="lg:col-span-10 relative z-20 max-w-2xl mx-auto text-center"
           >
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass mb-6 border-primary/30">
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
@@ -134,7 +126,7 @@ export default function HeroSlider() {
             <p className="text-lg md:text-xl text-muted-foreground max-w-xl mb-8 leading-relaxed">
               {s.subtitle}
             </p>
-            <div className="flex flex-wrap gap-3 mb-8">
+            <div className="flex flex-wrap gap-3 mb-8 justify-center">
               <Button asChild variant="hero" size="xl">
                 <Link to={s.cta.to}>{s.cta.label} <ArrowRight className="w-5 h-5" /></Link>
               </Button>
@@ -143,11 +135,7 @@ export default function HeroSlider() {
               </Button>
             </div>
             {/* Inline KPI */}
-            <div className="flex items-center gap-5">
-              <div className="glass rounded-2xl px-5 py-3 flex items-center gap-3 border-primary/20">
-                <div className="font-display text-2xl font-bold text-gradient">{s.stat.v}</div>
-                <div className="text-xs uppercase tracking-wider text-muted-foreground max-w-[120px]">{s.stat.l}</div>
-              </div>
+            <div className="flex items-center gap-5 justify-center">
               <div className="hidden sm:flex items-center gap-4 text-xs text-muted-foreground">
                 <div className="flex -space-x-1">
                   {[
@@ -170,78 +158,37 @@ export default function HeroSlider() {
             </div>
           </motion.div>
         </AnimatePresence>
-
-        <div className="hidden lg:block lg:col-span-5">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={`card-${i}`}
-              initial={{ opacity: 0, y: 40, scale: 0.9 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="relative max-w-sm mx-auto"
-            >
-              <div className="relative bg-card/80 backdrop-blur-xl rounded-2xl overflow-hidden border border-primary/30 shadow-2xl">
-                {/* Main image */}
-                <div className="relative aspect-square overflow-hidden">
-                  <img src={s.image} alt="" className="w-full h-full object-cover" loading="lazy" />
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-accent/20" />
-                  
-                  {/* Floating stat badge */}
-                  <div className="absolute top-4 right-4 glass rounded-xl px-3 py-1.5 flex items-center gap-2">
-                    <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                    <span className="text-sm font-semibold text-primary">{s.stat.v}</span>
-                  </div>
-                </div>
-
-                {/* Content section */}
-                <div className="p-5">
-                  <div className="text-xs text-primary uppercase tracking-wider mb-2 font-medium">{s.eyebrow}</div>
-                  <h3 className="font-display text-lg font-bold leading-tight mb-3 text-foreground">{s.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-4 line-clamp-2">{s.subtitle}</p>
-                  
-                  {/* Action indicator */}
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                      <div className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-                      <span>Active</span>
-                    </div>
-                    <div className="text-xs text-primary font-medium">{s.stat.l}</div>
-                  </div>
-                </div>
-
-                {/* Decorative elements */}
-                <div className="absolute -top-1 -right-1 w-6 h-6 bg-primary/20 rounded-full blur-sm" />
-                <div className="absolute -bottom-1 -left-1 w-4 h-4 bg-accent/20 rounded-full blur-sm" />
-              </div>
-            </motion.div>
-          </AnimatePresence>
-        </div>
       </div>
 
-      <div className="absolute bottom-6 z-20 container-px px-6 md:px-12 flex items-center justify-between">
-        <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 items-start sm:items-center">
-          <div className="flex gap-2 items-center">
-            {slides.map((_, idx) => (
-              <button
-                key={idx}
-                aria-label={`Slide ${idx + 1}`}
-                onClick={() => setI(idx)}
-                className={`h-1.5 rounded-full transition-all ${idx === i ? "w-12 bg-primary shadow-glow" : "w-5 bg-foreground/20 hover:bg-foreground/40"}`}
-              />
-            ))}
-          </div>
-          <span className="hidden sm:block text-xs text-muted-foreground font-mono">
-            {String(i+1).padStart(2,'0')} <span className="text-foreground/30">/ {String(slides.length).padStart(2,'0')}</span>
-          </span>
-        </div>
-        <div className="hidden md:flex gap-2">
-          <button onClick={prev} aria-label="Previous" className="w-10 h-10 md:w-12 md:h-12 rounded-full glass hover:border-primary/50 hover:text-primary flex items-center justify-center transition-colors">
-            <ChevronLeft className="w-4 h-4 md:w-5 md:h-5" />
-          </button>
-          <button onClick={next} aria-label="Next" className="w-10 h-10 md:w-12 md:h-12 rounded-full glass hover:border-primary/50 hover:text-primary flex items-center justify-center transition-colors">
-            <ChevronRight className="w-4 h-4 md:w-5 md:h-5" />
-          </button>
+      {/* Left Navigation Button */}
+      <button
+        onClick={prev}
+        aria-label="Previous"
+        className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 w-12 h-12 md:w-14 md:h-14 rounded-full glass hover:border-primary/50 hover:text-primary flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-lg"
+      >
+        <ChevronLeft className="w-5 h-5 md:w-6 md:h-6" />
+      </button>
+
+      {/* Right Navigation Button */}
+      <button
+        onClick={next}
+        aria-label="Next"
+        className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-20 w-12 h-12 md:w-14 md:h-14 rounded-full glass hover:border-primary/50 hover:text-primary flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-lg"
+      >
+        <ChevronRight className="w-5 h-5 md:w-6 md:h-6" />
+      </button>
+
+      {/* Bottom Controls */}
+      <div className="absolute inset-x-0 bottom-6 z-20 flex justify-center">
+        <div className="flex gap-2 items-center">
+          {slides.map((_, idx) => (
+            <button
+              key={idx}
+              aria-label={`Slide ${idx + 1}`}
+              onClick={() => setI(idx)}
+              className={`h-1.5 rounded-full transition-all ${idx === i ? "w-12 bg-primary shadow-glow" : "w-5 bg-foreground/20 hover:bg-foreground/40"}`}
+            />
+          ))}
         </div>
       </div>
     </section>
