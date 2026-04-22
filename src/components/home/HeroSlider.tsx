@@ -31,7 +31,7 @@ const slides = [
   {
     image: slide2,
     eyebrow: "Livestock Intelligence",
-    title: "Connected Livestock, Healthier Herds",
+    title: "Connected Livestock, Healthier",
     subtitle: "GPS collars, health monitoring and behavioral analytics that protect your animals 24/7.",
     cta: { label: "Get a Free Demo", to: "/contact" },
     stat: { v: "24/7", l: "Live herd telemetry" },
@@ -148,13 +148,24 @@ export default function HeroSlider() {
                 <div className="font-display text-2xl font-bold text-gradient">{s.stat.v}</div>
                 <div className="text-xs uppercase tracking-wider text-muted-foreground max-w-[120px]">{s.stat.l}</div>
               </div>
-              <div className="hidden sm:flex items-center gap-3 text-xs text-muted-foreground">
-                <div className="flex -space-x-2">
-                  {[0,1,2,3].map(idx=>(
-                    <div key={idx} className="w-7 h-7 rounded-full bg-gradient-primary border-2 border-background" />
+              <div className="hidden sm:flex items-center gap-4 text-xs text-muted-foreground">
+                <div className="flex -space-x-1">
+                  {[
+                    { name: "TechCorp", color: "bg-blue-500" },
+                    { name: "DataFlow", color: "bg-green-500" },
+                    { name: "IoT Solutions", color: "bg-purple-500" },
+                    { name: "SmartSys", color: "bg-orange-500" }
+                  ].map((company, idx) => (
+                    <div
+                      key={idx}
+                      className={`w-8 h-8 ${company.color} border-2 border-background rounded-lg flex items-center justify-center text-white font-bold text-[8px] leading-none`}
+                      title={company.name}
+                    >
+                      {company.name.split(' ').map(word => word[0]).join('').slice(0, 2)}
+                    </div>
                   ))}
                 </div>
-                <span>Trusted by 500+ operators worldwide</span>
+                <span>Trusted by leading companies worldwide</span>
               </div>
             </div>
           </motion.div>
@@ -164,25 +175,44 @@ export default function HeroSlider() {
           <AnimatePresence mode="wait">
             <motion.div
               key={`card-${i}`}
-              initial={{ opacity: 0, x: 40, scale: 0.95 }}
-              animate={{ opacity: 1, x: 0, scale: 1 }}
-              exit={{ opacity: 0, x: -20 }}
-              transition={{ duration: 0.7, delay: 0.15 }}
-              className="relative max-w-sm lg:max-w-md mx-auto"
+              initial={{ opacity: 0, y: 40, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="relative max-w-sm mx-auto"
             >
-              <div className="relative glass-strong rounded-3xl overflow-hidden border-primary/20 shadow-glow">
-                <img src={s.image} alt="" className="w-full aspect-[4/5] object-cover" loading="lazy" />
-                <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-6">
-                  <div className="text-xs text-primary uppercase tracking-widest mb-2">{s.eyebrow}</div>
-                  <div className="font-display text-xl font-semibold leading-tight mb-3">{s.title}</div>
-                  <div className="flex items-center justify-end text-xs text-muted-foreground">
-                    <span className="flex items-center gap-1.5">
-                      Live
-                      <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-                    </span>
+              <div className="relative bg-card/80 backdrop-blur-xl rounded-2xl overflow-hidden border border-primary/30 shadow-2xl">
+                {/* Main image */}
+                <div className="relative aspect-square overflow-hidden">
+                  <img src={s.image} alt="" className="w-full h-full object-cover" loading="lazy" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-accent/20" />
+                  
+                  {/* Floating stat badge */}
+                  <div className="absolute top-4 right-4 glass rounded-xl px-3 py-1.5 flex items-center gap-2">
+                    <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                    <span className="text-sm font-semibold text-primary">{s.stat.v}</span>
                   </div>
                 </div>
+
+                {/* Content section */}
+                <div className="p-5">
+                  <div className="text-xs text-primary uppercase tracking-wider mb-2 font-medium">{s.eyebrow}</div>
+                  <h3 className="font-display text-lg font-bold leading-tight mb-3 text-foreground">{s.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-4 line-clamp-2">{s.subtitle}</p>
+                  
+                  {/* Action indicator */}
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                      <div className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
+                      <span>Active</span>
+                    </div>
+                    <div className="text-xs text-primary font-medium">{s.stat.l}</div>
+                  </div>
+                </div>
+
+                {/* Decorative elements */}
+                <div className="absolute -top-1 -right-1 w-6 h-6 bg-primary/20 rounded-full blur-sm" />
+                <div className="absolute -bottom-1 -left-1 w-4 h-4 bg-accent/20 rounded-full blur-sm" />
               </div>
             </motion.div>
           </AnimatePresence>
