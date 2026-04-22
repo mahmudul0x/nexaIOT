@@ -1,6 +1,6 @@
 import PageHero from "@/components/PageHero";
 import InteractiveMap from "@/components/InteractiveMap";
-import { Lightbulb, ShieldCheck, Leaf, Lock, Linkedin } from "lucide-react";
+import { Lightbulb, ShieldCheck, Leaf, Lock, Linkedin, Award, GraduationCap, Globe, Mail, Phone, MapPin } from "lucide-react";
 import { motion } from "framer-motion";
 
 const milestones = [
@@ -10,8 +10,21 @@ const milestones = [
   { year: "2025", title: "15+ countries served", desc: "From Bangladesh to Brazil — NexaIoT is now a global platform." },
 ];
 
+const founder = {
+  name: "Dr. Md. Abdulla Al Mamun",
+  role: "Founder & CEO",
+  initials: "AM",
+  degree: "PhD in Internet of Things (IoT)",
+  university: "Monash University, Melbourne, Australia",
+  research: ["IoT Sensor Networks", "Wearable IoT", "Wireless Body Area Networks", "Machine Learning in Embedded Systems", "Indoor Localization & Tracking"],
+  email: "mamun@hstu.ac.bd",
+  phone: "+8801886890345",
+  location: "Hajee Mohammad Danesh Science & Technology University, Dinajpur, Bangladesh",
+  bio: "Academician and researcher with 15+ years of experience in IoT, wireless sensor networks, and machine learning. Published 30+ peer-reviewed papers including in IEEE Internet of Things Journal, IEEE Sensors Journal, and Advanced Functional Materials.",
+};
+
 const team = [
-  { name: "Mira Khan", role: "CEO & Co-founder", initials: "MK" },
+  founder,
   { name: "Daniel Vogt", role: "CTO & Co-founder", initials: "DV" },
   { name: "Priya Anand", role: "Head of Hardware", initials: "PA" },
   { name: "Jonas Lindqvist", role: "VP Engineering", initials: "JL" },
@@ -59,20 +72,83 @@ export default function About() {
           <p className="text-xs uppercase tracking-[0.3em] text-primary mb-3">Our team</p>
           <h2 className="font-display text-4xl md:text-5xl font-bold">The minds behind <span className="text-gradient">NexaIoT</span></h2>
         </div>
-        <div className="container-px grid sm:grid-cols-2 md:grid-cols-3 gap-5">
-          {team.map((p, i) => (
-            <motion.div key={p.name} initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{duration:0.4,delay:i*0.05}}
-              className="glass rounded-2xl p-6 text-center hover:border-primary/40 transition-all hover:-translate-y-1">
-              <div className="w-20 h-20 rounded-full bg-gradient-primary mx-auto mb-4 flex items-center justify-center font-display font-bold text-2xl text-primary-foreground shadow-glow">
-                {p.initials}
+        <div className="container-px">
+          {/* Founder - Featured */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="glass-strong rounded-3xl p-8 md:p-10 mb-8 border-2 border-primary/30 shadow-glow relative overflow-hidden"
+          >
+            <div className="absolute top-0 right-0 w-64 h-64 rounded-full bg-gradient-primary/20 blur-3xl pointer-events-none" />
+            <div className="relative grid md:grid-cols-[200px_1fr] gap-8 items-start">
+              <div className="text-center md:text-left">
+                <div className="w-32 h-32 rounded-2xl bg-gradient-primary mx-auto md:mx-0 flex items-center justify-center font-display font-bold text-4xl text-primary-foreground shadow-glow mb-4">
+                  {founder.initials}
+                </div>
+                <div className="flex flex-wrap gap-2 justify-center md:justify-start">
+                  <a href={`mailto:${founder.email}`} className="inline-flex items-center gap-2 text-sm text-primary hover:text-glow transition-colors px-3 py-1.5 rounded-lg glass">
+                    <Mail className="w-3.5 h-3.5" /> Email
+                  </a>
+                  <a href={`tel:${founder.phone}`} className="inline-flex items-center gap-2 text-sm text-primary hover:text-glow transition-colors px-3 py-1.5 rounded-lg glass">
+                    <Phone className="w-3.5 h-3.5" /> Call
+                  </a>
+                </div>
               </div>
-              <h3 className="font-semibold text-lg">{p.name}</h3>
-              <p className="text-sm text-muted-foreground mb-3">{p.role}</p>
-              <a href="#" aria-label="LinkedIn" className="inline-flex w-9 h-9 rounded-md glass items-center justify-center hover:text-primary hover:border-primary/50 transition-colors">
-                <Linkedin className="w-4 h-4" />
-              </a>
-            </motion.div>
-          ))}
+              <div>
+                <div className="flex items-center gap-2 mb-2">
+                  <Award className="w-5 h-5 text-accent" />
+                  <span className="text-xs uppercase tracking-widest text-accent font-semibold">Founder & CEO</span>
+                </div>
+                <h3 className="font-display text-3xl md:text-4xl font-bold mb-2">{founder.name}</h3>
+                <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
+                  Academician and researcher with 15+ years of experience in IoT, wireless sensor networks, and machine learning. PhD in IoT from Monash University, Australia. Published 30+ peer-reviewed papers in top-tier journals including IEEE Internet of Things Journal, IEEE Sensors Journal, and Advanced Functional Materials. Leading NexaIoT's vision to connect the world intelligently.
+                </p>
+                <div className="mb-4">
+                  <p className="text-xs uppercase tracking-wider text-primary mb-2">Research Focus</p>
+                  <div className="flex flex-wrap gap-2">
+                    {founder.research.map((r) => (
+                      <span key={r} className="text-xs px-3 py-1 rounded-full glass border-border/60 text-muted-foreground">{r}</span>
+                    ))}
+                  </div>
+                </div>
+                <div className="grid sm:grid-cols-2 gap-4 text-sm">
+                  <div className="flex items-start gap-2">
+                    <GraduationCap className="w-4 h-4 text-primary mt-0.5" />
+                    <div>
+                      <p className="text-foreground/60 text-xs">Education</p>
+                      <p className="text-foreground">PhD in IoT, Monash University (2022)</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <Globe className="w-4 h-4 text-primary mt-0.5" />
+                    <div>
+                      <p className="text-foreground/60 text-xs">Affiliation</p>
+                      <p className="text-foreground">HSTU, Dinajpur, Bangladesh</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Team Grid */}
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+            {team.slice(1).map((p, i) => (
+              <motion.div key={p.name} initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{duration:0.4,delay:(i+1)*0.05}}
+                className="glass rounded-2xl p-6 text-center hover:border-primary/40 transition-all hover:-translate-y-1">
+                <div className="w-20 h-20 rounded-full bg-gradient-primary mx-auto mb-4 flex items-center justify-center font-display font-bold text-2xl text-primary-foreground shadow-glow">
+                  {p.initials}
+                </div>
+                <h3 className="font-semibold text-lg">{p.name}</h3>
+                <p className="text-sm text-muted-foreground mb-3">{p.role}</p>
+                <a href="#" aria-label="LinkedIn" className="inline-flex w-9 h-9 rounded-md glass items-center justify-center hover:text-primary hover:border-primary/50 transition-colors">
+                  <Linkedin className="w-4 h-4" />
+                </a>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </section>
 
